@@ -38,6 +38,12 @@ claude mcp add dba -e DBA_ENABLE_WRITE=1 -- node ~/Developer/mcp-servers/dba-mcp
 
 For Claude Desktop, add the same command to `claude_desktop_config.json` under `mcpServers`.
 
+## Use from the phone (Claude Code cloud sessions)
+
+The repo ships a project `.mcp.json` and `.claude/settings.json`, so a Claude Code session opened on this repository (claude.ai/code or the Claude app on the phone) has the `dba` tools with no setup. `scripts/mcp.sh` builds the server on its first start in a fresh checkout (about 4 s) and then runs it over stdio. Only your own account sees the session; anyone else who should use it starts their own session on the repo with their own Claude account.
+
+Search, listings, filters and price checks work there. Logging in needs a desktop browser and stays a Mac task, so the account tools answer that there is no session, and the write tools stay off.
+
 ## Tools
 
 | Tool | What it does | Login |
