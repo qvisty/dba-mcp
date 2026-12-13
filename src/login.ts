@@ -23,6 +23,21 @@ const MAC_BROWSERS = [
   'Chromium.app/Contents/MacOS/Chromium',
 ];
 
+/** Windows: per-machine and per-user installs of the same browsers, Edge last (it is always there). */
+function windowsBrowsers(): string[] {
+  const roots = [process.env['ProgramFiles'], process.env['ProgramFiles(x86)'], process.env['LOCALAPPDATA']].filter(
+    (r): r is string => !!r,
+  );
+  const rels = [
+    'Google\\Chrome\\Application\\chrome.exe',
+    'BraveSoftware\\Brave-Browser\\Application\\brave.exe',
+    'Vivaldi\\Application\\vivaldi.exe',
+    'Chromium\\Application\\chrome.exe',
+    'Microsoft\\Edge\\Application\\msedge.exe',
+  ];
+  return rels.flatMap((rel) => roots.map((root) => join(root, rel)));
+}
+
 /** DBA_MCP_BROWSER (path to a Chromium-based browser) or the first one installed. */
 export function findBrowser(): string | undefined {
   const env = process.env.DBA_MCP_BROWSER?.trim();
@@ -38,6 +53,7 @@ export function findBrowser(): string | undefined {
       }
     }
   }
+  if (process.platform === 'win32') return windowsBrowsers().find((p) => existsSync(p));
   return undefined;
 }
 
@@ -75,7 +91,7 @@ export async function login(log: (s: string) => void = (s) => process.stderr.wri
           'Set DBA_MCP_BROWSER to the path of a Chromium-based browser, or run `npx playwright-core install chromium`.',
       );
     });
-  if (executablePath) log(`Using ${executablePath.split('/').pop()}.`);
+  if (executablePath) log(`Using ${executablePath.split(/[\\/]/).pop()}.`);
   try {
     const page = ctx.pages()[0] ?? (await ctx.newPage());
     await page.goto('https://www.dba.dk/auth/login?redirectUrl=https%3A%2F%2Fwww.dba.dk%2Fmy-items');
