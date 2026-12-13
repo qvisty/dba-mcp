@@ -1,8 +1,9 @@
 {
   "mcpServers": {
     "dba": {
-      "command": "sh",
-      "args": ["scripts/mcp.sh"]
+      "command": "node",
+      "args": ["scripts/mcp.mjs"],
+      "env": { "DBA_ENABLE_WRITE": "1" }
     }
   }
 }

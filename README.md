@@ -38,11 +38,17 @@ claude mcp add dba -e DBA_ENABLE_WRITE=1 -- node ~/Developer/mcp-servers/dba-mcp
 
 For Claude Desktop, add the same command to `claude_desktop_config.json` under `mcpServers`.
 
-## Use from the phone (Claude Code cloud sessions)
+## Use from the phone
 
-The repo ships a project `.mcp.json` and `.claude/settings.json`, so a Claude Code session opened on this repository (claude.ai/code or the Claude app on the phone) has the `dba` tools with no setup. `scripts/mcp.sh` builds the server on its first start in a fresh checkout (about 4 s) and then runs it over stdio. Only your own account sees the session; anyone else who should use it starts their own session on the repo with their own Claude account.
+**Full flow, photos to published ad: Remote Control to your computer.** The server runs on your computer, where you can log in, and you drive the session from the Claude app on the phone.
 
-Search, listings, filters and price checks work there. Logging in needs a desktop browser and stays a Mac task, so the account tools answer that there is no session, and the write tools stay off.
+1. Once, on the computer: clone this repo and log in with `node scripts/mcp.mjs login` in its folder. It builds the server on first use and opens Chrome, Brave, Edge or Vivaldi (macOS or Windows). On Windows and Linux the session key is kept in a key file in `~/.config/dba-mcp`, as there is no Keychain.
+2. Start a Claude Code session in the repo folder with Remote Control: `claude remote-control` in a terminal there, or Remote Control in the Claude desktop app. The project `.mcp.json` starts the `dba` server with the write tools on, and the `dba-sell` skill loads from `.claude/skills`.
+3. On the phone, open that session in the Claude app and say what you want to sell. The computer has to be on.
+
+**Research only: a Claude Code cloud session on this repo.** The same `.mcp.json` works there, so search, price checks and writing the ad text work from the phone with nothing running at home. Logging in does not: DBA asks for a reCAPTCHA from a headless browser, so in the cloud you get the finished text to paste into the DBA app.
+
+`scripts/mcp.mjs` builds the server when `dist/` is missing or older than `src/` (about 4 s on a fresh checkout) and then runs it over stdio; build output goes to stderr. Write tools still preview first and change nothing without `confirm: true` after your yes.
 
 ## Tools
 
